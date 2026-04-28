@@ -1,5 +1,6 @@
 import streamlit as st
-from database import add_student  # Import the function from database.py
+import datetime  # Import for date validation
+from database import add_student 
 
 # Page Configuration
 st.set_page_config(page_title="User Management System", layout="wide")
@@ -16,7 +17,10 @@ if choice == "Add User":
     with st.form(key='user_form'):
         first_name = st.text_input("First Name")
         last_name = st.text_input("Last Name")
-        birth_date = st.date_input("Birth Date")
+        
+        # Date input restricted to not allow dates before 2016
+        birth_date = st.date_input("Birth Date", min_value=datetime.date(2016, 1, 1))
+        
         birth_place = st.text_input("Birth Place")
         phone = st.text_input("Phone Number")
         submit_button = st.form_submit_button(label='Save User')
