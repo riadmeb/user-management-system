@@ -1,4 +1,5 @@
 import streamlit as st
+from database import add_student  # Import the function from database.py
 
 # Page Configuration
 st.set_page_config(page_title="User Management System", layout="wide")
@@ -21,12 +22,20 @@ if choice == "Add User":
         submit_button = st.form_submit_button(label='Save User')
 
     if submit_button:
-        # Here we will later add validation and database connection
-        st.success("Data received (will link to DB later)")
+        # Basic validation: Ensure fields are not empty
+        if first_name and last_name and phone:
+            # Call the function to save data to the database
+            try:
+                add_student(first_name, last_name, birth_date, birth_place, phone)
+                st.success(f"User {first_name} {last_name} saved successfully!")
+            except Exception as e:
+                st.error(f"An error occurred: {e}")
+        else:
+            st.warning("Please fill in all required fields.")
 
 # --- View Users Section ---
 elif choice == "View Users":
-    st.subheader("User List")
+    st.subheader("User List") 
     st.write("Here, user data will be displayed from the MongoDB database.")
 
 # --- Update/Delete Section ---
